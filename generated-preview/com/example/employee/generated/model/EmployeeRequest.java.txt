@@ -1,0 +1,172 @@
+package com.example.employee.generated.model;
+
+import java.net.URI;
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import java.math.BigDecimal;
+import org.springframework.lang.Nullable;
+import java.time.OffsetDateTime;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import java.util.*;
+import jakarta.annotation.Generated;
+
+/**
+ * EmployeeRequest
+ */
+
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", comments = "Generator version: 7.15.0")
+public class EmployeeRequest {
+
+  private String name;
+
+  private String email;
+
+  private String department;
+
+  private BigDecimal salary;
+
+  public EmployeeRequest() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public EmployeeRequest(String name, String email, String department, BigDecimal salary) {
+    this.name = name;
+    this.email = email;
+    this.department = department;
+    this.salary = salary;
+  }
+
+  public EmployeeRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * Get name
+   * @return name
+   */
+  @NotNull @Pattern(regexp = "[\\s\\S]*\\S[\\s\\S]*") @Size(min = 1, max = 255) 
+  @Schema(name = "name", example = "John Smith", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("name")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public EmployeeRequest email(String email) {
+    this.email = email;
+    return this;
+  }
+
+  /**
+   * Get email
+   * @return email
+   */
+  @NotNull @Size(min = 1, max = 255) @jakarta.validation.constraints.Email 
+  @Schema(name = "email", example = "john@example.com", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("email")
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
+  }
+
+  public EmployeeRequest department(String department) {
+    this.department = department;
+    return this;
+  }
+
+  /**
+   * Get department
+   * @return department
+   */
+  @NotNull @Pattern(regexp = "[\\s\\S]*\\S[\\s\\S]*") @Size(min = 1, max = 255) 
+  @Schema(name = "department", example = "IT", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("department")
+  public String getDepartment() {
+    return department;
+  }
+
+  public void setDepartment(String department) {
+    this.department = department;
+  }
+
+  public EmployeeRequest salary(BigDecimal salary) {
+    this.salary = salary;
+    return this;
+  }
+
+  /**
+   * Get salary
+   * minimum: 0
+   * maximum: 999999999999.99
+   * @return salary
+   */
+  @NotNull @Valid @DecimalMin("0") @DecimalMax("999999999999.99") 
+  @Schema(name = "salary", example = "85000.0", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("salary")
+  public BigDecimal getSalary() {
+    return salary;
+  }
+
+  public void setSalary(BigDecimal salary) {
+    this.salary = salary;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    EmployeeRequest employeeRequest = (EmployeeRequest) o;
+    return Objects.equals(this.name, employeeRequest.name) &&
+        Objects.equals(this.email, employeeRequest.email) &&
+        Objects.equals(this.department, employeeRequest.department) &&
+        Objects.equals(this.salary, employeeRequest.salary);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(name, email, department, salary);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class EmployeeRequest {\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    department: ").append(toIndentedString(department)).append("\n");
+    sb.append("    salary: ").append(toIndentedString(salary)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+
